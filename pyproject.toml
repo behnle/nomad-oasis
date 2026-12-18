@@ -33,6 +33,7 @@ plugins = [
   "nomad-north-jupyter>=0.2.6",
   "nomad-gui==2.0.2",
   "nomad-simulations==0.11.1",
+  "nomad-schema-plugin-simulation-workflow==1.0.12",
 ]
 jupyter = ["jupyter-events"]
 gpu-action = []
