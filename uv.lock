@@ -2081,8 +2081,8 @@ name = "httpcore2"
 version = "2.17.1"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
-    { name = "h11", marker = "python_full_version < '3.12' or sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "python_full_version < '3.12' or sys_platform != 'emscripten'" },
+    { name = "h11", marker = "sys_platform != 'emscripten'" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7c/bb/5f89529f945a2d9c100694ba38b0f2629e80ebcd4eae1722ecd4f5005afa/httpcore2-2.17.1.tar.gz", hash = "sha256:5bc23de02364943da9b1171a554a25f2ff318fca4c8812c0d1bd42890e47e8b0", size = 71942, upload-time = "2026-12-03T14:47:41.323Z" }
 wheels = [
@@ -3798,6 +3798,7 @@ jupyter = [
 plugins = [
     { name = "nomad-gui" },
     { name = "nomad-north-jupyter" },
+    { name = "nomad-simulations" },
 ]
 
 [package.metadata]
@@ -3807,6 +3808,7 @@ requires-dist = [
     { name = "nomad-lab", extras = ["dev", "infrastructure"], marker = "extra == 'dev'", specifier = "==2.0.2" },
     { name = "nomad-lab", extras = ["infrastructure"], specifier = "==2.0.2" },
     { name = "nomad-north-jupyter", marker = "extra == 'plugins'", specifier = ">=0.2.6" },
+    { name = "nomad-simulations", marker = "extra == 'plugins'", specifier = "==0.11.1" },
 ]
 provides-extras = ["plugins", "jupyter", "gpu-action", "cpu-action", "dev"]
 
@@ -3946,6 +3948,22 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/19/97/4dc44543907bd9a1259b5daf33c02409180c81090bf84b7bde227c84a213/nomad_north_jupyter-0.2.6.tar.gz", hash = "sha256:9f3fb5668c19ba9225cd6dd5c3f353083c2fdf44c08f8f54b654b77c35e8dc61", size = 114640, upload-time = "2026-06-29T15:24:46.314Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/01/96/43675168cf18b66884b71c49111d81f8677f4f8e459ce99d12dcc5451a1b/nomad_north_jupyter-0.2.6-py3-none-any.whl", hash = "sha256:c4b708e2c7032792b7e363aaab308c89512f561accd3c90745b93096a4b14b77", size = 14526, upload-time = "2026-06-29T15:24:44.966Z" },
+]
+
+[[package]]
+name = "nomad-simulations"
+version = "0.11.1"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "ase" },
+    { name = "matid" },
+    { name = "nomad-lab", extra = ["infrastructure"] },
+    { name = "seekpath" },
+    { name = "spglib" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/23/c9/5cfbd6566ff3c4e3ab1f04c995178975b5fb0e2b82640f84f83ffd1e7702/nomad_simulations-0.11.1.tar.gz", hash = "sha256:be3277bc6fa3bb54c53a77e8f23a9ba4d5a6eeb2138ea5761f7c54e25c89fd68", size = 1942441, upload-time = "2026-12-16T12:21:58.124Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/1f/0e37615e49ccc6e3b95db2e062d253ecfe531712643321f8463a1521a9af/nomad_simulations-0.11.1-py3-none-any.whl", hash = "sha256:0cc4d4281f3657abccc00f63c7107743310e3ddb2955ebdc1f500cfc05b0ec1d", size = 270794, upload-time = "2026-12-16T12:21:56.677Z" },
 ]
 
 [[package]]
@@ -6395,6 +6413,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/cf/d9/135be205d9de8783193aff9cc3bf483a03a38e4b29432c954e8cb66ac14e/scipy-1.18.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:179ce34a8d0fe273d8883ba59e17e052247d08973dfcb743ca52bb1cce2d60b0", size = 37521946, upload-time = "2026-08-21T23:28:35.245Z" },
     { url = "https://files.pythonhosted.org/packages/5c/a2/5b7d5270621ab7cfa3f7766067bf95dc360b5efb6394694e8143b4156e2b/scipy-1.18.1-cp315-cp315t-win_amd64.whl", hash = "sha256:5632e3ae3d09197c446310cd5187de63e28448ce22f0f67b2b93d97503c0c230", size = 37408295, upload-time = "2026-08-21T23:28:40.724Z" },
     { url = "https://files.pythonhosted.org/packages/63/ad/741c19fcb66755ff953daf9243af8480e4bf3d7fbe57583c178c7d2b6b51/scipy-1.18.1-cp315-cp315t-win_arm64.whl", hash = "sha256:eda632a7981f69730d6281f451db9c1c370993a2c0d7ddb43e2a809a2862b83a", size = 25319710, upload-time = "2026-08-21T23:28:45.713Z" },
+]
+
+[[package]]
+name = "seekpath"
+version = "2.2.2"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "packaging" },
+    { name = "spglib" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8f/7f/19a5fdbf0dac0d2560458a66240f988096a55525c3fe9d8cd228a423318e/seekpath-2.2.2.tar.gz", hash = "sha256:d3bb08b7fb21d5cff5fc27aff9904a865da5e0648fc0f8fef699642d88e27f2b", size = 44937, upload-time = "2026-09-25T11:13:04.69Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/83/7ff497c62ce4eb1e7356df12499c201e7cead5213529ba95ce128ba7c453/seekpath-2.2.2-py3-none-any.whl", hash = "sha256:701fa16528b56b5bcd2f4a5274295a7a9288a238a1e06b9380afb49e3ebd41f4", size = 78514, upload-time = "2026-09-25T11:13:03.131Z" },
 ]
 
 [[package]]
