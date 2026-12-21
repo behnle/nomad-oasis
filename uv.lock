@@ -3552,6 +3552,23 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/7d/3d/28b6b199b44f3511f296632fe5f5d3879cd85b988fa9f694b56b88274fb8/lxml-6.2.1-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:f946b44fa8ba45f9c287287e41916c4681d92ce05435782740e853f80f3bc739", size = 3542826, upload-time = "2026-11-29T18:02:39.298Z" },
 ]
 
+[package.optional-dependencies]
+html-clean = [
+    { name = "lxml-html-clean" },
+]
+
+[[package]]
+name = "lxml-html-clean"
+version = "0.4.8"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "lxml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1d/e9/dfbde11a3a203c7be9a1855352c40a92a6c461a93d70d889655d1bd11515/lxml_html_clean-0.4.8.tar.gz", hash = "sha256:41beec884c09cf87f7c9efbe9ab96e6a5d2155fab02d48ddc5f10624350209a1", size = 41007, upload-time = "2026-12-17T12:28:10.876Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/26/e6/640d5286c7b76a9d6113d7c2238f853ae61ecbaf854541efdbeb83bece97/lxml_html_clean-0.4.8-py3-none-any.whl", hash = "sha256:1da9b4143b43ea3a9265137ab407693c31acef40091d815882d3a73504a83e7d", size = 20548, upload-time = "2026-12-17T12:28:09.74Z" },
+]
+
 [[package]]
 name = "mako"
 version = "1.4.3"
@@ -4925,9 +4942,12 @@ jupyter = [
     { name = "jupyter-events" },
 ]
 plugins = [
+    { name = "nomad-external-eln-integrations" },
     { name = "nomad-gui" },
     { name = "nomad-north-jupyter" },
+    { name = "nomad-north-nionswift" },
     { name = "nomad-parser-plugins-atomistic" },
+    { name = "nomad-parser-plugins-database" },
     { name = "nomad-parser-plugins-electronic" },
     { name = "nomad-parser-plugins-workflow" },
     { name = "nomad-schema-plugin-run" },
@@ -4938,18 +4958,33 @@ plugins = [
 [package.metadata]
 requires-dist = [
     { name = "jupyter-events", marker = "extra == 'jupyter'" },
+    { name = "nomad-external-eln-integrations", marker = "extra == 'plugins'", git = "https://github.com/FAIRmat-NFDI/nomad-external-eln-integrations" },
     { name = "nomad-gui", marker = "extra == 'plugins'", specifier = "==2.0.2" },
     { name = "nomad-lab", extras = ["dev", "infrastructure"], marker = "extra == 'dev'", specifier = "==2.0.2" },
     { name = "nomad-lab", extras = ["infrastructure"], specifier = "==2.0.2" },
     { name = "nomad-north-jupyter", marker = "extra == 'plugins'", specifier = ">=0.2.6" },
+    { name = "nomad-north-nionswift", marker = "extra == 'plugins'", git = "https://github.com/FAIRmat-NFDI/nomad-north-nionswift?rev=v0.1.4" },
     { name = "nomad-parser-plugins-atomistic", marker = "extra == 'plugins'", specifier = "==1.0.16" },
+    { name = "nomad-parser-plugins-database", marker = "extra == 'plugins'", specifier = "==1.1.3" },
     { name = "nomad-parser-plugins-electronic", marker = "extra == 'plugins'", specifier = "==1.1.1" },
     { name = "nomad-parser-plugins-workflow", marker = "extra == 'plugins'", specifier = "==1.3.1" },
     { name = "nomad-schema-plugin-run", marker = "extra == 'plugins'", specifier = "==1.0.6" },
     { name = "nomad-schema-plugin-simulation-workflow", marker = "extra == 'plugins'", specifier = "==1.0.12" },
-    { name = "pynxtools-em", marker = "extra == 'plugins'", git = "https://github.com/FAIRmat-NFDI/pynxtools-em?rev=v0.4.6" },
+    { name = "nomad-schema-plugin-simulation-workflow", marker = "extra == 'plugins'", git = "https://github.com/nomad-coe/nomad-schema-plugin-simulation-workflow?rev=v1.0.12" },
+    { name = "pynxtools-em", marker = "extra == 'plugins'", specifier = "==0.4.6" },
 ]
 provides-extras = ["plugins", "jupyter", "gpu-action", "cpu-action", "dev"]
+
+[[package]]
+name = "nomad-external-eln-integrations"
+version = "0.1.0"
+source = { git = "https://github.com/FAIRmat-NFDI/nomad-external-eln-integrations#009c8d25c27291a7dd7c2a5c24296285cb6b163c" }
+dependencies = [
+    { name = "lxml", extra = ["html-clean"] },
+    { name = "nomad-lab" },
+    { name = "nomad-openbis" },
+    { name = "numpy" },
+]
 
 [[package]]
 name = "nomad-gui"
@@ -5089,6 +5124,31 @@ wheels = [
 ]
 
 [[package]]
+name = "nomad-north-nionswift"
+version = "0.1.4"
+source = { git = "https://github.com/FAIRmat-NFDI/nomad-north-nionswift?rev=v0.1.4#ab9f87df2a6845f70d3cdff54f7b9dca275b6a6b" }
+dependencies = [
+    { name = "nomad-lab" },
+]
+
+[[package]]
+name = "nomad-openbis"
+version = "1.0.0"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "pandas" },
+    { name = "python-dateutil" },
+    { name = "requests" },
+    { name = "tabulate" },
+    { name = "texttable" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/4a/03/3c7cdb0050fe6a0931bd2d49bab2762b08e6f5d386e7932c70bc8fb2fe95/nomad_openbis-1.0.0.tar.gz", hash = "sha256:827b6726f5f4fe1ceb96fd9996c80494cd918760ef13fa900abfb138b016cb36", size = 158171, upload-time = "2024-07-01T11:42:24.091Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9c/d1/36892a4c58a5f217e43642591f140fc8cbc21bccd79bfe84720d80564973/nomad_openbis-1.0.0-py3-none-any.whl", hash = "sha256:0049e9ae0ec93c5ec1f2db5cd0a4b205c2e664473fde6a7d0e01ed47d92e9b41", size = 157589, upload-time = "2024-07-01T11:42:22.321Z" },
+]
+
+[[package]]
 name = "nomad-parser-plugins-atomistic"
 version = "1.0.16"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
@@ -5110,6 +5170,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/6c/5a/ebdb5fc3e8058485a9321db7657f4fa0154b56c9b3863dc0ef338fab1bc0/nomad_parser_plugins_atomistic-1.0.16.tar.gz", hash = "sha256:4144641669e9008af0def376cce19df8618cc9cf0c08a39787ed74875123e267", size = 94087803, upload-time = "2026-11-17T17:18:18.661Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/62/d0/6c3e9d8f8f575c717318fead1f88257422d64bbb93b8419e8ca06f1024e4/nomad_parser_plugins_atomistic-1.0.16-py3-none-any.whl", hash = "sha256:02a495bcca76c1fafdb146c09bc28b6439698331d3655c4958e86e3ad7916f26", size = 206470, upload-time = "2026-11-17T17:18:11.96Z" },
+]
+
+[[package]]
+name = "nomad-parser-plugins-database"
+version = "1.1.3"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+dependencies = [
+    { name = "nomad-lab" },
+    { name = "nomad-schema-plugin-run" },
+    { name = "nomad-schema-plugin-simulation-workflow" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/77/32/3d7f9e353dbb97ab01bf32b8d0da68439b9f8c214e011a2942e9f4f74de2/nomad_parser_plugins_database-1.1.3.tar.gz", hash = "sha256:1f57bc391727f0543c42a2dd8b259823b0687ad208b2b2c56df086487af3ce80", size = 3333590, upload-time = "2025-11-03T14:08:27.359Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/c3/9fb61d76c5045f583801f92c7c66964e3665d89cdc11b753fd63f18c6e98/nomad_parser_plugins_database-1.1.3-py3-none-any.whl", hash = "sha256:1bef6d583432c08f292f4445cc90506588c55f7901258d59ece55154ad7ca17a", size = 18205, upload-time = "2025-11-03T14:08:25.861Z" },
 ]
 
 [[package]]
@@ -5185,7 +5260,7 @@ wheels = [
 [[package]]
 name = "nomad-schema-plugin-simulation-workflow"
 version = "1.0.12"
-source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+source = { git = "https://github.com/nomad-coe/nomad-schema-plugin-simulation-workflow?rev=v1.0.12#b808d6d5688bdd6ee64f462af4f5653dd92a143c" }
 dependencies = [
     { name = "mdanalysis" },
     { name = "networkx", version = "3.6.1", source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }, marker = "python_full_version < '3.12'" },
@@ -5194,10 +5269,6 @@ dependencies = [
     { name = "nomad-schema-plugin-run" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }, marker = "python_full_version >= '3.12'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/8e/be/3cf9b46a303bf7bd78523ab0689b968bb74c4d6b7193c1577a6fa1313722/nomad_schema_plugin_simulation_workflow-1.0.12.tar.gz", hash = "sha256:39164d6667b099e94b5993fe2a380df6541b9151898539431c48d9e313aeab9f", size = 9310424, upload-time = "2026-11-06T11:46:52.394Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/83/c41fe3bf8d240b9f285575ac647d02fb3186e0a5ff154fd003b1358dc69e/nomad_schema_plugin_simulation_workflow-1.0.12-py3-none-any.whl", hash = "sha256:511a109737d719c3c8ddff360475f3ba6cdecfa924a14bfcaaa03207b84443a5", size = 55661, upload-time = "2026-11-06T11:46:50.752Z" },
 ]
 
 [[package]]
@@ -7049,7 +7120,7 @@ wheels = [
 [[package]]
 name = "pynxtools-em"
 version = "0.4.6"
-source = { git = "https://github.com/FAIRmat-NFDI/pynxtools-em?rev=v0.4.6#6f77366d136cb53634d154d366c8ce05847a4fd0" }
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
     { name = "flatdict" },
     { name = "hyperspy" },
@@ -7062,6 +7133,10 @@ dependencies = [
     { name = "tzlocal" },
     { name = "xmltodict" },
     { name = "xraydb" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/bd/a2/a77159c5229095abea98502fc6bd3c0ef1051bb21b881abf81d09ba46542/pynxtools_em-0.4.6.tar.gz", hash = "sha256:34d6a50276c8b67bc1581f6129dc8215c3d6840b69c889880fb7f0348e1086bd", size = 166509, upload-time = "2026-06-26T14:37:17.384Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/20/e1/b7da76468c7f19b6ed6f3c99b7bfb4fe0342c264534c4a880720f2f3cc8a/pynxtools_em-0.4.6-py3-none-any.whl", hash = "sha256:e160f57c750d440a5463b8729ee4db7b0c18ea6ad55811412689930d08e578e4", size = 270100, upload-time = "2026-06-26T14:37:15.82Z" },
 ]
 
 [[package]]
@@ -8572,6 +8647,15 @@ source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages
 sdist = { url = "https://files.pythonhosted.org/packages/82/9e/497c1c8ebe5a5b5d1d4a7511aea22c0bb1a97e3170d98abdef0e1b34265a/tenacity-9.2.1.tar.gz", hash = "sha256:a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839", size = 58261, upload-time = "2026-10-07T12:13:01.633Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d6/26/1ff2b0721ac66a3ec5b1402b333110b352ab0a8724052ac279a7b82d40c4/tenacity-9.2.1-py3-none-any.whl", hash = "sha256:9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e", size = 32310, upload-time = "2026-10-07T12:13:00.102Z" },
+]
+
+[[package]]
+name = "texttable"
+version = "1.7.6"
+source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/84/988849f1b31b5f98ed209d736f06e4a5d95833d116089fd558c8f94fb1ca/texttable-1.7.6.tar.gz", hash = "sha256:a14b81555cc1d2fd6d1f4179dd2853d574d15dc1cc96ac038250074e331dd11e", size = 16402, upload-time = "2026-12-21T18:33:05.189Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/86/8a26635d59920cdfe52c55fe1c5920d6199a06fa5c54e0aaecc827f7b28f/texttable-1.7.6-py2.py3-none-any.whl", hash = "sha256:34ffb8aa73dc6b1f4a2fc277b3352a82c5f73b7e37e1e3b88d484c01afbd52ea", size = 11013, upload-time = "2026-12-21T18:33:04.317Z" },
 ]
 
 [[package]]
