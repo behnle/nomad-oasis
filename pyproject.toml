@@ -40,7 +40,6 @@ plugins = [
   "databaseparsers @ git+https://github.com/nomad-coe/database-parsers@v1.1.3",
   "simulationworkflowschema @ git+https://github.com/nomad-coe/nomad-schema-plugin-simulation-workflow@v1.0.12",
   "nomad_external_eln_integrations @ git+https://github.com/FAIRmat-NFDI/nomad-external-eln-integrations",
-  "soapnormalizer @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-soap",
   "atomisticparsers @ git+https://github.com/nomad-coe/atomistic-parsers@v1.0.16",
   "nomad_north_nionswift @ git+https://github.com/FAIRmat-NFDI/nomad-north-nionswift@v0.1.4",
 ]
