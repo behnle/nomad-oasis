@@ -53,15 +53,20 @@ plugins = [
   "nomad-ml-workflows @ git+https://github.com/FAIRmat-NFDI/nomad-ml-workflows@v1.0.1",
   "nomad-normalizer-plugin-simulation-workflow @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-simulation-workflow@v1.0.5",
   "nomad-aitoolkit @ git+https://github.com/FAIRmat-NFDI/nomad-aitoolkit@v0.1.1",
-  "nomad-porous-materials @ git+https://github.com/FAIRmat-NFDI/nomad-porous-materials@v0.1.0",
   "nomad-polymerization-reactions @ git+https://github.com/FAIRmat-NFDI/nomad-polymerization-reactions@v1.0.2",
   "nomad-app-plugins-simulation @ git+https://github.com/FAIRmat-NFDI/nomad-app-plugins-simulation@v1.0.2",
   "nomad-normalizer-plugin-system @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-system@v1.0.5",
   "nomad-catalysis-plugin @ git+https://github.com/FAIRmat-NFDI/nomad-catalysis-plugin@v1.0.7",
+  "nomad-normalizer-plugin-dos @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-dos@v1.0.7",
+  "nomad-perovskite-solar-cells-database @ git+https://github.com/FAIRmat-NFDI/nomad-perovskite-solar-cells-database@v1.2.16",
+  "nomad-neb-workflows @ git+https://github.com/FAIRmat-NFDI/nomad-neb-workflows@v1.0.2",
+  "nomad-normalizer-plugin-bandstructure @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-bandstructure@v1.0.4",
+  "workflow-parsers @ git+https://github.com/nomad-coe/workflow-parsers@v1.2.0",
+  "nomad-schema-plugin-run @ git+https://github.com/nomad-coe/nomad-schema-plugin-run.git@v1.0.5",
  # "nomad_north_nionswift @ git+https://github.com/FAIRmat-NFDI/nomad-north-nionswift@v0.1.4",
 ]
 # "nomad-simulations==0.11.1",
-#   ,
+#     "nomad-porous-materials @ git+https://github.com/FAIRmat-NFDI/nomad-porous-materials@v0.1.0",
 jupyter = ["jupyter-events"]
 gpu-action = []
 cpu-action = []
