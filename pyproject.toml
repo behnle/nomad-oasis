@@ -61,7 +61,7 @@ plugins = [
   "perovskite-solar-cell-database @ git+https://github.com/FAIRmat-NFDI/nomad-perovskite-solar-cells-database@v1.2.17",
   "nomad-neb-workflows @ git+https://github.com/FAIRmat-NFDI/nomad-neb-workflows@v1.0.2",
   "nomad-normalizer-plugin-bandstructure @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-bandstructure@v1.0.4",
-  "workflow-parsers @ git+https://github.com/nomad-coe/workflow-parsers@v1.2.0",
+  "nomad-parser-plugins-workflow @ git+https://github.com/nomad-coe/workflow-parsers@v1.2.0",
   "nomad-schema-plugin-run @ git+https://github.com/nomad-coe/nomad-schema-plugin-run.git@v1.0.5",
  # "nomad_north_nionswift @ git+https://github.com/FAIRmat-NFDI/nomad-north-nionswift@v0.1.4",
 ]
