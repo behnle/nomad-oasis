@@ -58,7 +58,7 @@ plugins = [
   "nomad-normalizer-plugin-system @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-system@v1.0.5",
   "nomad-catalysis @ git+https://github.com/FAIRmat-NFDI/nomad-catalysis-plugin@v1.0.7",
   "nomad-normalizer-plugin-dos @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-dos@v1.0.7",
-  "perovskite-solar-cell-database @ git+https://github.com/FAIRmat-NFDI/nomad-perovskite-solar-cells-database@v1.2.17",
+  "perovskite-solar-cell-database==1.2.17",
   "nomad-neb-workflows==1.0.3",
   "nomad-normalizer-plugin-bandstructure @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-bandstructure@v1.0.4",
   "nomad-parser-plugins-workflow @ git+https://github.com/nomad-coe/workflow-parsers@v1.2.0",
