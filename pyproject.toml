@@ -54,7 +54,7 @@ plugins = [
   "nomad-normalizer-plugin-simulation-workflow @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-simulation-workflow@v1.0.5",
   "nomad-aitoolkit @ git+https://github.com/FAIRmat-NFDI/nomad-aitoolkit@v0.2.0",
   "nomad-polymerization-reactions @ git+https://github.com/FAIRmat-NFDI/nomad-polymerization-reactions@v1.0.2",
-  "nomad-app-plugins-simulation @ git+https://github.com/FAIRmat-NFDI/nomad-app-plugins-simulation@v1.0.2",
+  "nomad-app-plugins-simulation @ git+https://github.com/FAIRmat-NFDI/nomad-app-plugins-simulation@v0.2.1",
   "nomad-normalizer-plugin-system @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-system@v1.0.5",
   "nomad-catalysis-plugin @ git+https://github.com/FAIRmat-NFDI/nomad-catalysis-plugin@v1.0.7",
   "nomad-normalizer-plugin-dos @ git+https://github.com/nomad-coe/nomad-normalizer-plugin-dos@v1.0.7",
